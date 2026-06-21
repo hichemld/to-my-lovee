@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>إلى رفيقة الدرب</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  direction: rtl;
+}
+
+/* ===== شاشة البداية ===== */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+#intro h1 {
+  font-size: 22px;
+  color: #ff4da6;
+}
+
+#intro button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4da6;
+  color: white;
+  font-size: 16px;
+}
+
+/* ===== تأثير دخول Netflix ===== */
+#transition {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: 90;
+  display: none;
+  animation: zoomFade 1.5s forwards;
+}
+
+@keyframes zoomFade {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* ===== الخلفية الفاتحة ===== */
+body.light {
+  background: linear-gradient(120deg, #ffe6f0, #e6f7ff, #fff);
+  background-size: 400% 400%;
+  animation: bgMove 10s infinite;
+}
+
+@keyframes bgMove {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* ===== H∞R ===== */
+.hor {
+  position: fixed;
+  font-size: 28px;
+  color: rgba(0,0,0,0.08);
+  animation: float 12s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-100vh); }
+}
+
+/* ===== الضباب ===== */
+.fog {
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: rgba(255,255,255,0.2);
+  filter: blur(80px);
+  animation: fogMove 15s infinite linear;
+  z-index: 1;
+}
+
+@keyframes fogMove {
+  0% { transform: translateX(-20%); }
+  50% { transform: translateX(20%); }
+  100% { transform: translateX(-20%); }
+}
+
+/* ===== المحتوى ===== */
+#content {
+  display: none;
+  position: relative;
+  z-index: 5;
+  padding: 20px;
+  text-align: center;
+  top: 5%;
+}
+
+#text {
+  font-size: 16px;
+  line-height: 2.2;
+  white-space: pre-wrap;
+  margin-top: 20px;
+}
+
+/* ===== النهاية ===== */
+#end {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff4da6;
+  color: white;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div id="intro">
+  <h1>هل أنتِ مستعدة؟ 💖</h1>
+  <button onclick="start()">نعم</button>
+</div>
+
+<div id="transition"></div>
+
+<div class="fog"></div>
+
+<div id="content">
+  <h2>إلى رفيقة الدرب 🧡</h2>
+  <div id="text"></div>
+  <button onclick="playMusic()">تشغيل الموسيقى 🎵</button>
+</div>
+
+<div id="end">
+  <h2>هل انهيت؟</h2>
+  <button onclick="smile()">نعم</button>
+</div>
+
+<!-- موسيقى -->
+<iframe id="music"
+width="0" height="0"
+src=""
+allow="autoplay">
+</iframe>
+
+<script>
+
+// ===== موسيقى البداية الهادئة =====
+function playIntroMusic(){
+  document.getElementById("music").src =
+  "https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1";
+}
+
+// ===== الأغنية الرئيسية =====
+function switchToMainSong(){
+  document.getElementById("music").src =
+  "https://www.youtube.com/embed/SA7AIQw-7Ms?autoplay=1";
+}
+
+// ===== دخول سينمائي =====
+function start(){
+  document.getElementById("transition").style.display = "block";
+
+  playIntroMusic();
+
+  setTimeout(()=>{
+    document.getElementById("intro").style.display = "none";
+    document.body.classList.add("light");
+    document.getElementById("content").style.display = "block";
+
+    createHOR();
+
+    switchToMainSong();
+    typeWriter();
+
+  }, 1200);
+}
+
+// ===== H∞R =====
+function createHOR(){
+  for(let i=0;i<25;i++){
+    let s = document.createElement("div");
+    s.className = "hor";
+    s.innerText = "H∞R";
+    s.style.left = Math.random()*100 + "vw";
+    s.style.top = Math.random()*100 + "vh";
+    s.style.animationDuration = (5+Math.random()*10)+"s";
+    document.body.appendChild(s);
+  }
+}
+
+// ===== الرسالة (كما هي 100%) =====
+const message = `ريييونتييي شوفي حتقراي هاذ رسالة صغيرة خليها دايما في عقلك خدمتها وحدي تقولي دارها من ولا من لعزيييييييييييييززز تعلمت عفسة جديد احمم خلاص خليني نبدا نحكي متدصرينيش 
+
+أولا قبل كلش بصحتك البيامم كان علابالي بلي جيبيه وعفسة ما توقفلك عند حدك نتي عفسة لي ديريها في راسك تجيبيها تعجبينيي و ملول كنت داير فيك كونفيونص بلي تجيبيه ومام اذا مجبتيهش نقعد معاك حتا وين تجيبيه بايينة هادي وراكي جزتي المرحلو المتوسط في حياتك بقالك ثانوية و تولي ل لافاك وتتخرجيي خلاص ياحيييي وش قعلد تولي مراة كبيرة أي تاع زواج امبعد نولي نقول اييي هاذي هي ريان لي كنت نعرفها راهي كبرت ايييه اييييه أصلا مبقالكش والله يامات وتجوز كيما يقولو لكبار غمضي عينك وافتحيها يجوزو ليام 
+
+ثانيا مننساوش انك جزتي كامل لهموم ومشاكل في حياتك وماعندي ما نقولك من غير يعطيك الصحة على كل جهد صغير درتيه فري نتي انسانة كوراج تفيقي وحدك تفهمي وحدك واحد ما عاونك وتقولي واحد ما شافني وش درت انا شفت كل خطوة صغيرة درتيها يعطيك الصحة على كلششش و نحبككك و باذن الله ما تزيد تجينا حتا عفسة وما تتقلقيش ربي معانا و سامع بينا برك يمهل ولا يهمل متخافش يجيك العوض ان شاء الله و يماك مديريهاش في بالك خلاص كبرتي وش تسمعي ايه ايه علابالي تعييك وتستفزك بصح معليششش خليك منها قاع علابالنا بلي يماك مهبولة ومريضة وتحب روحها و ماشي عايشة كامل دور الام مديريش عليها باسكو كون ديري عليها متعيشيش الاز والله عندك دك قرايتك دينك و مستقبلك وخلاصصص متخمممي في حتا عفسة وخدوخرا باسكو حابة تنجحي لازم تكوني وحدك فهمتي ريونتيي 
+
+ثالثا متنسايش روحكك درتي انجاز فري عظيم واي عفسة جازت خليها مع لبيام باسكو حتديري خطوة جديدة عقلية جديدة تشوفي كلش جديد كيما يقولو باصي باصي ولحياة ما قبل لبيام ديباصيي ملخررررر اععععععع علاجال هاذي نحبكك طفلة رزينة عاقلة نقية ظريفة متدينة قارية صابرة والله غير نتي افضل عبد في العالمم نقولكك يعطيككك الصححة كي وقفتي معايا و كي درتي معايا أي عفسة خلاتني فرحان و كان مادابيا نفرحك في كلششش و جامي ما نخليك وحدك باذم الله نعلمك كلشش مادامك معايا عفسة ما تخصك ما تقيسك و صحاباتك خليهم يقولو وش يقولو باسكو لي ميلحقش نيفوك يولي يضحك عليك ويعايرك ويديرلك كلش باش يهبطلك قيمتك وحنا لي ينبح منسمعولوش يااككك دلوعتي وحدة ما تديري عليها قالت فيك وفيك وفيك قوليلها صحيتي وعندك الحق واجبدي روحك خاصة اذا رحلتي خلاص راكي عرفتي عيباد كيفاه عاملين متخليهمش يلحقولك ولا يتقربو منك لذيك درجة 
+
+رابعا سمحيلي على أي غلطة غلطتها معاك وزعفتك فيها بزاف و لا كشما درت انا كيما نتي والله مرات ندير حركات منعرفش كيفاه حتكون ردة فعلك فييهم ونكون داير في بالي نورمال جتا وين تزعفي باش نفهم باش نتعلم يعني كيما انا كيما نتي مازالني نتعلم وباذن الله نوعدك نروح دايما للاحسن ونتسقم علاجالك باش نديرلك لي يحبها قلبك وسمحيلي على زعفات لكبار لي كنت دايرهم يحاه نتفكر كنت كلب والله عندك الحق تسبيني دك 
+
+مع لخر ماعندي ما نقولك من غير اتهلاي في روحك وبالاكي على روحك و حافظي على روحك عندي عينيا وحدةة ووو i lovee youuuu 
+Byeeeee`;
+
+let i = 0;
+
+function typeWriter(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    if(i % 4 === 0){
+      let a = new Audio("https://actions.google.com/sounds/v1/typing/typewriter_key.ogg");
+      a.volume = 0.15;
+      a.play();
+    }
+    setTimeout(typeWriter, 25);
+  } else {
+    document.getElementById("end").style.display = "flex";
+  }
+}
+
+// ===== الموسيقى =====
+function playMusic(){
+  switchToMainSong();
+}
+
+// ===== النهاية =====
+function smile(){
+  document.getElementById("end").innerHTML =
+  "<h2>هل ابتسمتي... ✨</h2><p>هذا كل ما استطيع قوله الان اتمنى انه افرحك 💖</p>";
+}
+
+</script>
+
+</body>
+</html>
